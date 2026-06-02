@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Financial Agent</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<h1>Financial Analyst Agent</h1>
+
+<textarea id="q" placeholder="Ask your question..."></textarea>
+
+<button onclick="send()">Ask</button>
+
+<div id="res"></div>
+
+<script>
+async function send() {
+    let q = document.getElementById("q").value;
+
+    let res = await fetch("/main/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({question: q})
+    });
+
+    let data = await res.json();
+
+    document.getElementById("res").innerText = data.answer;
+}
+</script>
+
+</body>
+</html>
